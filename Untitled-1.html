@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOSS Course QCM Quiz</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --mute: #64748b;
+  --line: #e2e8f0;
+  --brand: #2563eb;
+  --brand-glow: rgba(37, 99, 235, 0.15);
+  --acc: #3b82f6;
+  --ok: #dcfce7;
+  --okl: #16a34a;
+  --no: #fee2e2;
+  --nol: #dc2626;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --radius: 12px;
+  --radius-sm: 8px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --ink: #f1f5f9;
+    --mute: #94a3b8;
+    --line: #334155;
+    --brand: #3b82f6;
+    --brand-glow: rgba(59, 130, 246, 0.25);
+    --acc: #60a5fa;
+    --ok: #14532d;
+    --okl: #4ade80;
+    --no: #450a0a;
+    --nol: #f87171;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Header & Navigation */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+  transition: background 0.3s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  header {
+    background: rgba(15, 23, 42, 0.85);
+  }
+}
+
+.wrap {
+  max-width: 860px;
+  margin: auto;
+  padding: 0 16px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--brand);
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 24px 0 16px;
+}
+
+/* Buttons */
+button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-sm);
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--acc);
+  color: var(--brand);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.7;
+  transform: none !important;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--brand-glow);
+  outline-offset: 2px;
+}
+
+#resetAll {
+  background: var(--no);
+  border-color: var(--nol);
+  color: var(--nol);
+}
+
+#resetAll:hover:not(:disabled) {
+  background: var(--nol);
+  color: white;
+  border-color: var(--nol);
+}
+
+/* Progress Bars */
+progress {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  border: none;
+  background: var(--line);
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--line);
+  border-radius: 99px;
+}
+
+progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--brand), var(--acc));
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+progress::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--brand), var(--acc));
+  border-radius: 99px;
+}
+
+/* Tabs Navigation */
+nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 16px 0 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+nav::-webkit-scrollbar {
+  height: 6px;
+}
+
+nav::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 99px;
+}
+
+nav button {
+  white-space: nowrap;
+  border-radius: 99px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  color: var(--mute);
+}
+
+nav button:hover:not([aria-selected="true"]) {
+  background: var(--line);
+  color: var(--ink);
+  transform: none;
+}
+
+nav button[aria-selected="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+  box-shadow: 0 4px 12px var(--brand-glow);
+}
+
+/* Main Content & Cards */
+main {
+  padding: 0 16px 60px;
+}
+
+.q {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.q:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--acc);
+  transform: translateY(-2px);
+}
+
+.q p {
+  margin: 0 0 16px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* Option Buttons inside Questions */
+.q button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 8px 0;
+  padding: 12px 16px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  position: relative;
+}
+
+.q button:hover:not(:disabled) {
+  background: var(--card);
+  border-color: var(--acc);
+  color: var(--brand);
+  transform: translateX(4px);
+}
+
+.q button.ok {
+  background: var(--ok) !important;
+  border-color: var(--okl) !important;
+  color: var(--okl) !important;
+  font-weight: 700;
+}
+
+.q button.no {
+  background: var(--no) !important;
+  border-color: var(--nol) !important;
+  color: var(--nol) !important;
+  text-decoration: line-through;
+  text-decoration-color: var(--nol);
+  text-decoration-thickness: 2px;
+}
+
+/* Explanation Box */
+.q .ex {
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--mute);
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-left: 4px solid var(--brand);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  line-height: 1.6;
+  animation: slideDown 0.3s ease-out;
+}
+
+/* Global Score Text */
+#global {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--mute);
+  margin-top: 8px;
+}
+
+#score {
+  font-size: 1rem;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Tweaks */
+@media (max-width: 640px) {
+  h1 { font-size: 1.1rem; }
+  h2 { font-size: 1.25rem; }
+  .q { padding: 16px; }
+  .q button { padding: 10px 14px; font-size: 0.95rem; }
+  nav button { padding: 6px 12px; font-size: 0.85rem; }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="row"><h1>Free and Open Source Software: QCM</h1><button id="resetAll">Reset All Progress</button></div>
+  <div id="global" aria-live="polite"></div>
+  <progress id="gbar" max="100" value="0" aria-label="Overall progress"></progress>
+</div></header>
+<main class="wrap">
+  <nav id="tabs" role="tablist"></nav>
+  <h2 id="title"></h2>
+  <div class="row"><strong id="score"></strong><button id="resetCh">Reset Chapter</button></div>
+  <progress id="cbar" max="100" value="0" aria-label="Chapter progress"></progress>
+  <div id="list"></div>
+</main>
+<script>
+const titles=["Computer Hardware","Communication Networks","Intro to FOSS","Software Licenses","FOSS Examples & Linux Commands","Version Control","Artificial Intelligence","Digital Sovereignty"];
+
+// Format: [question, CORRECT answer, wrong, wrong, wrong, explanation]. Options are shuffled on screen.
+const quizData={
+1:[
+["What does computer hardware refer to?","The physical, tangible parts of a computer system","The set of instructions a computer follows","The data stored in files","The license attached to a program","Hardware is what you can see and touch, working to store, process and execute instructions."],
+["Which computer is designed to provide shared services such as websites, databases and email?","Server","Laptop","Desktop PC","Workstation","Servers provide shared services and resources to other users and devices."],
+["An engineer runs heavy 3D modeling and scientific simulations. Which category fits best?","Workstation","Desktop PC","Laptop","Network switch","Workstations are high-performance computers for demanding tasks, including AI development."],
+["Which is a portable computer integrating screen, keyboard and battery?","Laptop","Server","Workstation","Desktop PC","Laptops combine these components in one portable unit."],
+["Desktop PCs are mainly intended for:","Everyday tasks, office work and entertainment","Routing packets between networks","Hosting global services only","Filtering network traffic","The course describes desktop PCs as general-purpose computers."],
+["How do components differ from peripherals in location?","Components are inside the case; peripherals are outside","Components are outside; peripherals are inside","Both are always inside","Both are always outside","Components sit inside the case, while peripherals are external devices."],
+["In terms of necessity, computer components are:","Indispensable for operation","Always optional","Needed only for gaming","Needed only on a network","Without its components the computer cannot operate."],
+["The main role of internal components is to:","Process, store and transfer data","Only print documents","Only capture images","Only display results","Peripherals handle input, output or extra functions."],
+["Which of these is a computer component rather than a peripheral?","Power supply","Webcam","Printer","Scanner","The power supply is an essential internal part."],
+["Which list contains only peripherals?","Keyboard, mouse, printer","CPU, mouse, RAM","GPU, scanner, motherboard","SSD, monitor, CPU","All three connect externally to the computer."],
+["Which set shows connection methods typical of internal components?","Sockets, slots, SATA, PCIe","USB, HDMI, Bluetooth","Wi-Fi only","HDMI and Wi-Fi only","Components mount on the motherboard through sockets, slots, SATA or PCIe."],
+["Which is a typical peripheral connection?","HDMI","CPU socket","RAM slot","PCIe slot","Peripherals use USB, HDMI, Bluetooth, Wi-Fi and similar."],
+["What is the motherboard?","The main circuit board connecting all components","The long-term storage device","The unit supplying electricity","The graphics processor","Every component connects through the motherboard."],
+["Which part is called the brain of the computer?","CPU","RAM","PSU","GPU","The Central Processing Unit executes instructions."],
+["What does CPU stand for?","Central Processing Unit","Central Program Utility","Computer Power Unit","Core Peripheral Unit","CPU means Central Processing Unit."],
+["What does RAM stand for?","Random Access Memory","Read All Memory","Rapid Application Module","Remote Access Machine","RAM means Random Access Memory."],
+["What best describes RAM?","Temporary memory for fast processing","Permanent long-term storage","A cooling device","A network adapter","RAM temporarily holds what running programs need."],
+["Where are your files and operating system kept long term?","Hard drive (HDD/SSD)","RAM","CPU","Heat sink","The drive provides long-term storage."],
+["What does the PSU do?","Supplies power to all components","Processes graphics","Stores files","Connects to the Internet","PSU means Power Supply Unit."],
+["Which component handles graphics and video?","GPU","PSU","NIC","RAM","The Graphics Processing Unit handles graphics and video."],
+["What is the purpose of a cooling fan or heat sink?","Keeping the system cool","Increasing storage capacity","Converting network signals","Supplying electricity","They remove heat, particularly from the CPU."],
+["What is an input device used for?","Entering data and control signals into a system","Presenting results to people","Storing data permanently","Cooling the processor","Input devices send data and control signals to the system."],
+["Which is an input device?","Microphone","Speaker","Printer","Monitor","A microphone captures sound into the computer."],
+["Which list contains only input devices?","Scanner, webcam, touchpad","Monitor, mouse, keyboard","Printer, scanner, speaker","Speaker, microphone, monitor","All three feed data into the computer."],
+["What does an output device do?","Converts data into a human-perceptible or physical form","Sends control signals into the CPU","Compiles source code","Assigns IP addresses","Output can be text, graphics, tactile, audio or video."],
+["Which is an output device?","Printer","Scanner","Keyboard","Webcam","A printer produces physical output."],
+["Which of these is NOT named as a form of output in the course?","Source code compilation","Audio","Tactile","Video","The listed forms are text, graphics, tactile, audio and video."],
+["A PC lacks a CPU but has a keyboard and monitor. What happens?","It cannot operate, since the CPU is indispensable","It runs normally","It only loses sound","The monitor replaces the CPU","Essential components cannot be replaced by peripherals."],
+["Closing many programs frees mostly which resource?","RAM","PSU","Motherboard slots","Hard drive connectors","RAM is the temporary memory used by running programs."],
+["The monitor is classified as:","An output peripheral","An internal component","An input component","A storage device","It is external and displays output."],
+["Which peripheral is specifically used to capture physical documents into a digital format?","Scanner","Monitor","Printer","Speaker","A scanner digitizes physical documents."],
+["What type of device is a webcam classified as?","Input device","Output device","Storage device","Processing unit","A webcam captures video input for the computer."],
+["Which of the following is NOT a computer component but a peripheral?","Monitor","CPU","RAM","Motherboard","The monitor is an external output peripheral."],
+["What is the primary function of the Power Supply Unit (PSU)?","Supplies electrical power to all components","Processes graphics","Stores files long-term","Connects to the Internet","The PSU converts and supplies power to internal parts."],
+["Which internal component is considered volatile memory?","RAM","Hard Drive","GPU","Motherboard","RAM loses its data when the power is turned off."],
+["What is the main difference between a server and a workstation?","Servers provide shared services; workstations are for high-performance local tasks","Servers are portable; workstations are not","Workstations host websites; servers do 3D modeling","There is no difference","Servers manage network resources, while workstations handle demanding local tasks like AI or 3D modeling."],
+["Which connection type is typically used for internal storage drives like HDDs or SSDs?","SATA","USB","HDMI","Wi-Fi","SATA is a standard interface for connecting internal storage."],
+["What is the role of a heat sink in a computer system?","To dissipate heat from components like the CPU","To increase storage capacity","To supply electrical power","To connect to the network","Heat sinks work with fans to keep the system cool."]
+],
+2:[
+["What is a communication network?","A system of links, nodes and software for transferring and sharing data","A single computer with no connections","A software license","A type of storage drive","It lets multiple users or devices transfer and share data."],
+["Which device connects devices within a LAN and forwards data using MAC addresses?","Switch","Router","Modem","Firewall","A switch uses MAC addresses to reach the intended recipient."],
+["A router directs data packets using:","IP addresses","MAC addresses only","File names","Passwords","Routers connect separate networks and route by IP address."],
+["Which device links your local network to the Internet by directing packets between networks?","Router","Switch","NIC","Monitor","Connecting separate networks is the router's role."],
+["What does a hardware firewall do?","Inspects and controls traffic using predefined rules","Converts electricity for the PC","Turns light into sound","Stores the company website","It filters incoming and outgoing network traffic."],
+["What does a modem do?","Converts signals to provide connectivity through an ISP","Assigns MAC addresses to printers","Compiles programs","Cools network devices","A modem adapts signals to the communication technology used."],
+["Ethernet cables commonly use:","Twisted pairs of copper","Glass fibers carrying light","Radio waves","Wooden conductors","They are copper cables, commonly twisted-pair."],
+["Optical fiber transmits data as:","Pulses of light","Copper voltage only","Sound waves","Bluetooth signals","Fiber uses light pulses."],
+["Which cable best suits high-bandwidth, long-distance links?","Optical fiber","Twisted-pair copper","USB","HDMI","Fiber supports high bandwidth over long distances."],
+["Which device lets wireless devices join a network by Wi-Fi?","Wireless Access Point","Modem cable","PSU","Heat sink","An AP provides Wi-Fi access to the network."],
+["What does NIC stand for?","Network Interface Card","Network Internet Connection","New Integrated Circuit","Node Information Controller","A NIC enables a device to connect by Ethernet or Wi-Fi."],
+["In the client–server model, clients:","Consume services","Always manage all network resources","Are cables","Only filter traffic","Servers manage resources and data, and clients use their services."],
+["What does LAN stand for?","Local Area Network","Large Access Network","Linked Application Node","Long Area Network","LAN means Local Area Network."],
+["A network within one office building is a:","LAN","MAN","WAN","Extranet","A LAN covers a building, home or office."],
+["A MAN typically spans:","5 to 50 kilometers","1 to 10 meters","One room","The whole planet","A Metropolitan Area Network covers a town or city."],
+["What does the M in MAN stand for?","Metropolitan","Main","Mobile","Modular","MAN means Metropolitan Area Network."],
+["Which network links countries or the whole globe?","WAN","LAN","MAN","Intranet","A Wide Area Network covers vast geographic areas."],
+["The best-known example of a WAN is:","The Internet","A home Wi-Fi","A single office LAN","A USB link","The Internet is a global wide area network."],
+["The Internet uses which protocol suite?","TCP/IP","SATA","PCIe","HDMI","The Internet interconnects networks using TCP/IP."],
+["Who owns or centrally controls the Internet?","No single owner","One company","One government","The FSF","It is open to anyone with no central control."],
+["Which is an Internet service listed in the course?","VoIP","SATA","BIOS","GGUF","Services include web, email, file transfer, streaming and VoIP."],
+["What is an intranet?","A private network restricted to one organization's members","A global public network","A network for all customers","A single cable","It uses Internet technologies internally."],
+["Which is a typical intranet use?","A company HR portal","A public search engine","A public video site","A supplier order portal","HR portals and internal documents are intranet uses."],
+["How is an intranet usually protected?","By firewalls, with access limited to employees","By removing all passwords","By being open to everyone","By using no protocols","Firewalls keep outsiders out."],
+["What is an extranet?","An intranet extension giving controlled access to external partners","A faster public Internet","A LAN without cables","An operating system","Partners, suppliers or customers get controlled access."],
+["Extranet access requires:","Authentication such as a login or VPN","No identification","Physical presence only","A GPL license","Authentication protects the shared resources."],
+["Which is a typical extranet purpose?","Order tracking for suppliers","Public video streaming","Private gaming at home","Cooling a server room","Supply-chain collaboration and partner portals are typical."],
+["What is the security level of the Internet in the comparison table?","Low (open)","High","Medium to high","Absolute","The intranet is high and the extranet medium to high."],
+["Who may access an extranet?","Internal users plus authorized external users","Anyone at all","Internal users only","External users only","Its scope is the organization plus partners."],
+["In the nested-circle diagram, which is innermost?","Intranet","Internet","Extranet","WAN","The intranet (company only) sits inside the extranet, within the Internet."],
+["What is the primary function of a switch in a LAN?","Connects multiple devices and forwards data using MAC addresses","Connects separate networks using IP addresses","Converts signals for an ISP","Blocks unauthorized network traffic","A switch operates at the data link layer using MAC addresses."],
+["Which type of network cable uses pulses of light to transmit data over long distances?","Optical fiber","Twisted-pair copper","Coaxial cable","USB cable","Optical fiber supports high bandwidth and long-distance communication."],
+["What is the main purpose of a Network Interface Card (NIC)?","Enables a computer to connect to a network via Ethernet or Wi-Fi","Provides electrical power to the motherboard","Cools the CPU","Stores network configuration files","A NIC is the hardware that provides network connectivity."],
+["Which network type typically spans a single building, home, or office?","LAN (Local Area Network)","WAN (Wide Area Network)","MAN (Metropolitan Area Network)","The Internet","A LAN covers a limited, localized geographic area."],
+["What does an extranet allow that an intranet does not?","Controlled access to external partners or suppliers","Public access to anyone on the Internet","Unrestricted access to all employees","Complete isolation from all networks","An extranet extends the intranet securely to authorized external users."],
+["Which protocol suite is fundamentally used by the Internet?","TCP/IP","SATA","PCIe","HTTP only","The Internet interconnects networks globally using the TCP/IP protocol suite."],
+["What is a key characteristic of a WAN compared to a LAN?","It links systems across vast geographic areas or globally","It is restricted to a single building","It uses only Wi-Fi connections","It is owned by a single organization","A WAN covers countries or the entire globe, like the Internet."],
+["Which device inspects and controls incoming and outgoing network traffic based on predefined security rules?","Firewall","Switch","Modem","Access Point","A firewall is a security appliance that filters network traffic."]
+],
+3:[
+["What is software?","The intangible part of a computer consisting of instructions (code)","The physical case of a PC","A network cable","A storage disk","Software is the set of instructions that tells a computer what to do."],
+["Which is an example of system software?","An operating system like Linux","Microsoft Word","VLC Media Player","Google Chrome","System software manages the computer and its hardware."],
+["Which is an example of application software?","A web browser or word processor","A device driver","The Linux kernel","A BIOS utility","Application software helps users perform specific tasks."],
+["What is source code?","Human-readable instructions written by programmers","Machine-executable binary code","A hardware circuit","A network protocol","Programmers write source code in languages like C, Python, or Java."],
+["What is the main difference between a compiler and an interpreter?","A compiler translates code into executable form while an interpreter executes via a runtime","An interpreter always burns code onto ROM","A compiler only runs scripts in browsers","There is no difference","Compilers produce binaries/executables; interpreters run instructions through a runtime."],
+["What is a binary or executable?","Machine code produced by compiling source code","Plain-text documentation","A configuration file","A network packet","Compiled binaries are hard to read or modify directly."],
+["In Free Software, what does 'free' refer to?","Liberty and freedom, not zero price","Mandatory zero cost only","Unlicensed public domain","No terms or conditions","Free software is about user freedom, not price."],
+["What is Open-Source Software (OSS)?","Software whose source code is available to inspect, modify, and share under its license","Software that can never be redistributed","Software with no license","Only web applications","OSS makes source code available under license terms."],
+["What does FOSS stand for?","Free and Open-Source Software","Fast Operating System Setup","Federal Open Security Standard","File Organization System Software","FOSS combines Free Software and Open-Source Software concepts."],
+["What is Freedom 0 of the FSF Four Freedoms?","Run the program for any purpose","Study and change the program","Redistribute copies","Distribute modified versions","Freedom 0 covers running the software for any purpose."],
+["Which freedom requires access to source code to inspect and modify how the program works?","Freedom 1","Freedom 0","Freedom 2","Freedom 3","Freedom 1 is studying how the program works and changing it."],
+["What is Freedom 2 of the FSF Four Freedoms?","Redistribute copies to help others","Run the program for any purpose","Only sell binaries","Restrict commercial use","Freedom 2 allows sharing copies with others."],
+["What is Freedom 3 of the FSF Four Freedoms?","Distribute your modified versions to the community","Delete the license header","Disable updates","Hide source code","Freedom 3 covers sharing your modified versions."],
+["What happened in 1976 in the course history timeline?","Bill Gates' 'Open Letter to Hobbyists'","Release of the Linux kernel","US copyright law covered programs","Founding of the FSF","The 1976 letter criticized unpaid copying by hobbyists."],
+["In which year did the US government explicitly extend copyright law to computer programs?","1980","1976","1985","1991","Copyright law was explicitly extended to programs in 1980."],
+["When was the Free Software Foundation (FSF) founded?","1985","1976","1980","1991","GNU launched in 1983-85 and the FSF was founded in 1985."],
+["In the broken printer story, what stopped Richard Stallman from fixing it?","Xerox's refusal to share source code and an NDA","A burned power supply","Lack of a compiler","Missing RAM","Proprietary secrecy and an NDA blocked his fix."],
+["What does GNU stand for?","GNU is not UNIX","General Network Utility","Generic Node Unit","Global New UNIX","GNU is a recursive acronym for 'GNU is not UNIX'."],
+["Which components did the GNU Project develop?","Compilers (GCC), editors (Emacs), libraries (glibc), and CLI tools (Bash)","Only the Linux kernel","GPUs and motherboards","Proprietary drivers","GNU built most OS userland components except the kernel."],
+["What is Linux in the course?","The OS kernel created by Linus Torvalds in 1991","A word processor","A web browser","A database engine","Linux is the core kernel bridging hardware and applications."],
+["What is the primary focus of Free Software vs. Open-Source Software?","Ethical social freedom vs. practical collaboration and technical utility","Hardware speed vs. battery life","Mobile apps vs. servers","Closed binaries vs. scripts","FSF emphasizes ethics/freedom; OSI emphasizes practical development."],
+["Which governing body is associated with Free Software?","Free Software Foundation (FSF)","Open Source Initiative (OSI)","W3C","IEEE","The FSF defines the Four Freedoms."],
+["Which governing body is associated with Open-Source Software?","Open Source Initiative (OSI)","FSF","ISO","IETF","OSI oversees open-source definitions."],
+["In the course comparison table, does all free software qualify as open source?","Yes, all free software is open source","No, never","Only on Linux","Only with dual licensing","The table notes all free software is open source, not vice versa."],
+["Which funding model uses a free base with paid enterprise features or hosting?","Open-Core / Paid Upgrades","Hardware lock-in","Adware only","Single-user dongles","GitLab is cited as an example of paid upgrades/open-core."],
+["Which funding model offers free open-source terms alongside paid proprietary commercial terms?","Dual Licensing","Public domain","Shareware","Crowdfunding only","MySQL is cited as an example of dual licensing."],
+["Which economic impact claim appears in the course?","100% of the top 500 supercomputers run on Linux","No web servers use Linux","Startups cannot use FOSS","Compilers are proprietary","The slides highlight Linux on top 500 supercomputers and OSS web servers."],
+["What is Linus's Law?","Given enough eyeballs, all bugs are shallow","Every license is copyleft","Binaries never have bugs","Backups are optional","Wide peer review helps uncover and fix bugs quickly."],
+["Which security advantage comes from FOSS auditability?","Absence of hidden backdoors or unauthorized telemetry can be verified","Zero need for patching","Automatic hardware cooling","No network exposure","Transparent code supports trust and auditing."],
+["Which security risk is listed for FOSS?","Supply-chain risks such as malicious package injection","Inability to read code","Mandatory closed builds","No community reviews","Open repositories can face compromised dependencies."],
+["Which disadvantage is listed for FOSS?","Fragmentation across distributions, versions, and configurations","Guaranteed paid SLAs everywhere","Inability to modify code","No text editors available","Ecosystem diversity can introduce compatibility and fragmentation issues."],
+["Who launched the GNU project in 1983-85?","Richard Stallman","Linus Torvalds","Bill Gates","Dennis Ritchie","Richard Stallman founded the GNU project and later the FSF."],
+["What does the acronym GNU stand for?","GNU is Not UNIX","General Network Utility","Global New UNIX","Graphical Node Unit","GNU is a recursive acronym meaning 'GNU is Not UNIX'."],
+["Which year did Linus Torvalds release the Linux kernel?","1991","1985","1976","1980","Linus Torvalds released the Linux kernel in 1991."],
+["What is the primary difference between system software and application software?","System software manages hardware; application software helps users perform specific tasks","System software is free; application software is proprietary","System software runs on the cloud; application software runs locally","There is no difference","System software (like OS) manages the computer, while application software (like browsers) performs user tasks."],
+["Which of the following is an example of application software?","Web browser","Device driver","Linux kernel","BIOS utility","Web browsers help users perform specific tasks, making them application software."],
+["What is the result of compiling source code?","Binary or executable machine code","Human-readable text","A hardware circuit","A network protocol","A compiler translates human-readable source code into machine-executable binary code."],
+["Which organization is the governing body for Open Source Software definitions?","Open Source Initiative (OSI)","Free Software Foundation (FSF)","World Wide Web Consortium (W3C)","Institute of Electrical and Electronics Engineers (IEEE)","The OSI oversees and defines open-source software standards."]
+],
+4:[
+["What is software copyright?","Legal protection granting creators exclusive rights over original code","A hardware warranty","A public-domain waiver","A network firewall rule","Copyright applies automatically when original code is created."],
+["What is the default status of software without an explicit license?","All rights remain reserved","Public domain","Copyleft GPL","MIT permissive","Without an explicit license, users do not get reuse rights by default."],
+["What is the main goal of copyleft licenses?","Keep derivative works free under the same or compatible free license","Allow unlimited closed-source relicensing","Eliminate copyright law","Ban commercial use entirely","Copyleft uses copyright to preserve freedoms in distributed derivatives."],
+["Which license is listed as a copyleft example?","GPL","MIT","BSD","Apache 2.0","GPL (General Public License) is a primary copyleft example."],
+["What characterizes permissive licenses?","Very few restrictions on use, including in proprietary software","Mandatory source disclosure for all apps","Ban on modification","No need to keep copyright notices","Permissive licenses generally only require preserving notices."],
+["Which licenses are listed as permissive examples?","MIT, BSD, and Apache 2.0","GPL and AGPL","LGPL and GPLv3","Proprietary EULAs","All three are listed under permissive licenses in the slides."],
+["How does BSD differ from MIT in the course notes?","BSD adds a restriction against using the author's name for promotion without permission","BSD forbids commercial use","MIT requires patent lawsuits","BSD bans modification","BSD is similar to MIT with that promotional restriction."],
+["Which permissive license includes an explicit patent grant?","Apache 2.0","MIT","BSD","None of them","Apache 2.0 is noted for an explicit patent grant."],
+["What is LGPL's role in the course?","Weak copyleft allowing proprietary linking while library modifications stay under LGPL","Strong copyleft banning all libraries","A permissive browser license","A hardware specification","LGPL suits libraries used by proprietary programs under conditions."],
+["In the license comparison table, which licenses are classified as permissive?","MIT / BSD and Apache 2.0","LGPL and GPL","GPL only","LGPL only","MIT/BSD and Apache 2.0 are permissive; LGPL is weak copyleft; GPL is strong copyleft."],
+["In the license comparison table, which licenses have an explicit patent grant?","Apache 2.0 and GPLv3","MIT and BSD","LGPL only","None","The table marks Yes for Apache 2.0 and GPLv3."],
+["In the license comparison table, when is source disclosure required for GPL?","For distributed derivatives","Never","For every local edit","Only for documentation","GPL requires disclosing source for distributed derivative works."],
+["What is the default legal status of software if no explicit license is provided?","All rights reserved by the creator","Public domain","Copyleft GPL","MIT permissive","Without an explicit license, users do not get reuse rights by default."],
+["Which license type allows code to be used in proprietary, closed-source software with minimal restrictions?","Permissive licenses","Strong Copyleft licenses","Proprietary EULAs","No license at all","Permissive licenses like MIT and BSD allow proprietary use."],
+["What is a key requirement of the MIT license?","Preserving the original copyright and license notices","Disclosing all source code of the derivative work","Banning commercial use","Requiring a patent grant","MIT is permissive but requires keeping copyright notices."],
+["Which license is known for including an explicit patent grant, making it suitable for large corporate projects?","Apache 2.0","MIT","BSD","GPLv2","Apache 2.0 includes an explicit patent grant."],
+["What is the main goal of a Copyleft license like the GPL?","To ensure that derivative works remain free and under the same license","To allow unlimited closed-source relicensing","To ban all commercial use","To eliminate copyright law entirely","Copyleft uses copyright law to guarantee user freedom in derivatives."],
+["If you modify a GPL-licensed program and distribute it, what must you do?","Release the modified source code under the same GPL license","Keep the modifications secret","Pay a fee to the FSF","Change the license to MIT","GPL requires distributed derivatives to remain under GPL."],
+["How does the LGPL (Lesser GPL) differ from the standard GPL?","It allows proprietary software to link to the library without forcing the entire application to be GPL","It bans all commercial use","It is a permissive license with no restrictions","It requires all derivatives to be open source","LGPL is weak copyleft, suitable for libraries used by proprietary apps."],
+["Which of the following is considered a 'Weak Copyleft' license?","LGPL","MIT","BSD","Apache 2.0","LGPL is classified as weak copyleft in the comparison table."],
+["What does the BSD license restrict that the MIT license typically does not?","Using the author's name for promotion without permission","Commercial use","Modification of the code","Redistribution of the code","BSD adds a promotional restriction to the permissive model."],
+["Can permissive licenses be used in commercial, proprietary software?","Yes","No, never","Only if approved by the FSF","Only on Linux systems","Permissive licenses explicitly allow proprietary commercial use."],
+["What is 'Dual Licensing' in the context of FOSS funding?","Offering the software under a free license for open-source use, and a paid license for proprietary commercial use","Releasing the code under two different permissive licenses","Charging for both the software and the hardware","Using both copyright and patent law simultaneously","MySQL is a classic example of the dual licensing model."],
+["Which funding model involves selling custom installation, maintenance, or training for free software?","Services & Support","Open-Core","Donations","Dual Licensing","Companies like Red Hat use the Services & Support model."],
+["What is the 'Open-Core' funding model?","Providing a free basic version of the software while charging for enterprise features or hosting","Making all code permanently public","Charging for the initial download only","Relying solely on government grants","GitLab is cited as an example of the open-core model."],
+["Does the Apache 2.0 license require you to open-source your entire application if you use an Apache 2.0 library?","No, it is a permissive license","Yes, it is strong copyleft","Only if you make a profit","Only if you modify the library","Apache 2.0 does not force the main application to become open source."],
+["What happens to the copyright of a modified FOSS project?","The modifier holds copyright on their changes, but must distribute them under the original license terms if copyleft","The original author loses all rights","The software automatically enters the public domain","The FSF takes ownership of the code","Contributors retain copyright but are bound by the project's license."],
+["Which license is most appropriate if you want to maximize freedom for the user, including commercial use, with minimal restrictions?","MIT or BSD","GPL","AGPL","LGPL","MIT and BSD are designed for maximum simplicity and freedom."],
+["What is the primary philosophical difference between Free Software and Open Source Software?","Free Software focuses on ethical/social freedom, while Open Source focuses on practical collaboration and technical utility","Free Software is for Linux, Open Source is for Windows","Free Software is always free of charge, Open Source is not","There is no philosophical difference","FSF emphasizes ethics, while OSI emphasizes practical development methodology."],
+["Who founded the Free Software Foundation (FSF)?","Richard Stallman","Linus Torvalds","Bill Gates","Mark Zuckerberg","Richard Stallman founded the FSF in 1985."],
+["Which of the Four Freedoms ensures you can share your modified versions with the community?","Freedom 3","Freedom 0","Freedom 1","Freedom 2","Freedom 3 is the right to distribute your modified versions."],
+["Is it possible for a license to be Open Source but not Free Software?","Yes, if it has restrictions that violate the FSF's Four Freedoms","No, they are exactly the same thing","Only if it is written in French","No, the OSI and FSF approve the exact same licenses","Some open-source licenses have restrictions that the FSF considers non-free."],
+["What is the role of a software license?","A legal agreement specifying the rights and conditions granted to users by the copyright owner","A technical manual for installing the software","A warranty for hardware defects","A network security protocol","Licenses define the legal boundaries of software use."],
+["Which license type is GPL classified as in the comparison table?","Strong Copyleft","Permissive","Weak Copyleft","Public Domain","GPL is the primary example of strong copyleft."],
+["Does the MIT license require source code disclosure for proprietary derivatives?","No","Yes, always","Only for commercial products","Only if requested by the author","MIT does not require source code disclosure."],
+["What is a common way non-profit FOSS projects like Wikipedia or Blender are funded?","Donations and Grants","Mandatory subscriptions","Hardware sales","Government taxation","Community donations and grants support many non-profit FOSS projects."],
+["If a company wants to use a library in a closed-source product but must keep modifications to the library itself open, which license fits?","LGPL","GPL","MIT","No license","LGPL allows proprietary linking while keeping library modifications open."],
+["What does 'Copyleft' use to guarantee user freedom?","Copyright law","Patent law","Trademark law","Trade secret law","Copyleft cleverly uses copyright law to enforce sharing and freedom."]
+],
+5:[
+["Which FOSS operating systems are listed in the course?","Linux, Debian, and Ubuntu","Windows 11 and macOS","iOS and Android","FreeDOS only","Linux, Debian, and Ubuntu appear under OS examples."],
+["Which FOSS web browser is listed?","Firefox","Safari","Edge","Opera","Firefox is listed under browsers."],
+["Which FOSS office suite is listed?","LibreOffice","Microsoft Office","Google Docs","Pages","LibreOffice is listed as an alternative to Microsoft Office."],
+["Which media and graphics FOSS tools are listed?","VLC, GIMP, Inkscape, and Blender","Photoshop and Premiere","AutoCAD and Maya","Audacity only","All four are listed under media and graphics."],
+["Which web and data FOSS tools are listed?","WordPress, Apache, and MariaDB","Oracle DB and IIS","Exchange and SharePoint","SQL Server","WordPress, Apache, and MariaDB appear under web and data."],
+["In Linux, how is a distribution defined?","Kernel + software + interface","Only the BIOS","Only the CPU microcode","A single text file","Distributions package Linux with GNU/userland tools and interfaces."],
+["How does the course briefly characterize Ubuntu, Debian, and Mint?","Ubuntu for beginners, Debian for stability, Mint for Windows users","Ubuntu for servers only, Debian for phones, Mint for Macs","All three are identical kernels","None are FOSS","Those three pairings match the slide summary."],
+["Which installation methods are mentioned for Linux?","Direct install, virtual machine, or live USB","Optical disc only","PXE boot only","Cloud-only streaming","VirtualBox is specifically noted as safe for learning."],
+["What does the ls command do?","Lists files and directories","Deletes a file","Changes directory","Shows current path","ls lists directory contents."],
+["What does touch <filename> do?","Creates an empty file or updates its last accessed date","Compresses a folder","Installs a package","Prints file lines","touch creates empty files or updates timestamps."],
+["What does cp <source> <destination> do?","Copies files from source to destination","Moves or renames files","Removes files","Edits text","cp copies files."],
+["What does mv <source> <destination> do?","Moves files or renames them","Copies directories recursively","Extracts archives","Updates APT lists","mv moves or renames files."],
+["What does rm <filename> do?","Deletes a file","Creates a directory","Displays the first lines","Upgrades packages","rm removes files."],
+["What does pwd do?","Displays the current directory path","Prints working disk size","Lists running users","Changes permissions","pwd prints the current directory."],
+["What does cd <directory> do?","Changes the current directory","Creates a compressed archive","Checks network IP","Removes configs","cd changes directories."],
+["What does mkdir <dirname> do?","Creates a new directory","Deletes an empty folder","Reads a log file","Installs APT","mkdir makes a directory."],
+["Which command compresses files into a tar.gz archive?","tar -czvf <name.tar.gz> [files]","tar -xvf <archive>","sudo apt purge <pkg>","cat <file>","-c creates, -z uses gzip, -v is verbose, -f specifies the file."],
+["Which command extracts a compressed tar archive?","tar -xvf <name.tar.gz|bz|xz> [destination]","tar -czvf <file>","touch <file>","pwd","-x extracts archives."],
+["Which command opens a file in the Nano text editor?","nano <file>","head <file>","tail <file>","ls","nano launches the Nano editor."],
+["What does cat <file> do?","Displays the contents of a file","Deletes the file","Compresses the file","Updates package lists","cat outputs file contents."],
+["Which commands show the first and last few lines of a file?","head <file> and tail <file>","cp and mv","pwd and cd","rm and mkdir","head shows top lines; tail shows bottom lines."],
+["What does sudo apt update do?","Updates package lists","Upgrades installed packages","Removes unused dependencies","Purges configuration files","apt update refreshes repository metadata."],
+["What does sudo apt upgrade do?","Upgrades all upgradable packages","Lists files","Creates a tar archive","Deletes a user","apt upgrade installs newer versions of upgradable packages."],
+["What does sudo apt install <package> do?","Installs a package","Removes only binaries","Checks current directory","Extracts a .tar.gz","apt install fetches and installs packages."],
+["What does sudo apt remove <package> do?","Removes a package","Removes a package and all its configuration files","Updates package lists","Creates a file","remove uninstalls the package while keeping config files."],
+["What does sudo apt purge <package> do?","Removes a package and all its configuration files","Only updates indexes","Copies source to destination","Renames a directory","purge deletes both the package and its config files."],
+["What does sudo apt autoremove do?","Removes unused dependencies","Starts the GUI","Compiles C code","Shows file tails","autoremove cleans up unneeded dependency packages."],
+["Which command is used to display the first few lines of a file?","head","tail","cat","ls","The head command shows the beginning of a file."],
+["Which command displays the last few lines of a file?","tail","head","grep","pwd","The tail command shows the end of a file."],
+["What does the sudo command typically do in Linux?","Executes a command with superuser/administrator privileges","Lists directory contents","Compresses a file","Changes the current directory","Sudo grants temporary elevated privileges."],
+["Which FOSS database management system is listed as an alternative to proprietary options?","MariaDB","Oracle DB","Microsoft SQL Server","SAP HANA","MariaDB is a popular open-source relational database."],
+["What is the purpose of the grep command in Linux?","Searches for specific text patterns within files","Copies files","Deletes directories","Updates packages","Grep is a powerful text search utility."],
+["Which command is used to change file permissions in Linux?","chmod","chown","mkdir","rm","Chmod modifies file access permissions."],
+["What does the ps command do in Linux?","Displays information about currently running processes","Prints the current directory","Shuts down the system","Installs a package","Ps provides a snapshot of current processes."],
+["Which FOSS tool is specifically mentioned for 3D modeling and graphics?","Blender","GIMP","LibreOffice","VLC","Blender is a comprehensive 3D creation suite."],
+["What is a 'Live USB' in the context of Linux installation?","A method to run or install Linux directly from a USB drive without altering the main hard drive initially","A USB drive that only stores text files","A network boot protocol","A type of CPU cooler","Live USBs allow safe testing and installation of Linux."],
+["Which command removes a package and all its configuration files in APT?","sudo apt purge","sudo apt remove","sudo apt update","sudo apt autoremove","Purge completely removes the package and its configs."]
+],
+6:[
+["What is version control?","A system that records and manages changes made to files over time","A hardware firewall","A Linux distribution","A package manager","It lets developers track modifications, compare versions, restore earlier versions, and collaborate."],
+["Which problem occurs without version control?","Version confusion such as project_final and project_final_v2","Automatic backups","Instant merge conflict resolution","Zero data loss","Without VCS, teams face confusion, overwrites, no history, and hard recovery."],
+["Which are the three main types of VCS mentioned in the course?","Local (LVCS), Centralized (CVCS), and Distributed (DVCS)","Static, Dynamic, and Hybrid","Kernel, Shell, and Daemon","Public, Private, and Remote","Git is a Distributed Version Control System."],
+["Who created Git and in what year?","Linus Torvalds in 2005","Richard Stallman in 1985","Bill Gates in 1976","Dennis Ritchie in 1972","Git is a free and open-source DVCS created in 2005."],
+["What are the three stages of the basic Git workflow?","Working Directory, Staging Area, and Repository","Clone, Fork, and Pull","Init, Status, and Diff","Fetch, Rebase, and Tag","Changes move from Working Directory to Staging Area (git add) to Repository (git commit)."],
+["What is GitHub?","An online platform that hosts Git repositories and supports collaboration","The Linux kernel","A local text editor","A binary compiler","Git manages project history, while GitHub hosts repositories and aids collaboration."],
+["Which command sets your global Git username once?","git config --global user.name \"Name\"","git init user.name","git status --global","git clone user.name","It identifies you in commit history."],
+["What does git init do?","Turns an existing directory into a Git repository","Copies a remote repo","Deletes local commits","Lists remote branches","git init initializes local tracking in a folder."],
+["What does git clone [url] do?","Copies an entire repository from a hosted location","Stages a single file","Shows commit diffs","Stops a running daemon","git clone downloads a repo and typically sets origin automatically."],
+["What does git status show?","Modified and staged files","Remote pull requests","CPU temperature","Binary machine code","Use git status frequently to inspect the working tree and staging area."],
+["What does git add [file] do?","Stages a file for the next commit","Pushes to GitHub","Deletes the file permanently","Resets the branch","Staging selects which changes go into the next snapshot."],
+["What does git commit -m \"[message]\" do?","Saves staged content as a new snapshot with a message","Downloads remote branches","Unstages all files","Renames the repository","Commits record permanent snapshots in history."],
+["What does git reset [file] do?","Unstages a file while keeping your changes","Deletes the remote repository","Merges two branches","Creates a tag","It removes the file from the staging area without discarding edits."],
+["What does git diff show?","Changes that are not yet staged","Commit history of the current branch","Active remote URLs","Installed APT packages","git diff compares unstaged working directory changes."],
+["What does git diff -staged show?","Changes that are staged but not yet committed","Unmodified files","Remote branches only","System logs","It inspects what is queued for the next commit."],
+["What does git log show?","Commit history of the current branch","File permissions","Network interfaces","Open pull requests","git log lists historical commits."],
+["What does git show [SHA] do?","Shows a specific commit in readable form","Initializes a new repo","Cleans untracked files","Starts a merge","It displays details and changes of a given commit."],
+["What does git branch do?","Lists branches, marking the active one with *","Deletes the current commit","Clones a URL","Configures user email","git branch [branch-name] creates a new branch at the current commit."],
+["What does git checkout [branch-name] do?","Switches to another branch","Pushes tags to origin","Compresses files","Shows staged diff","It changes the active working branch."],
+["What does git merge [branch] do?","Merges the given branch into the current branch","Reverts global config","Fetches without merging","Removes a file","It integrates changes from another branch."],
+["What does git remote add [alias] [url] do?","Registers a remote repository under a short name","Deletes local history","Stages all files","Runs a local server","If cloned, origin is already configured automatically."],
+["What does git fetch [alias] do?","Downloads all branches from the remote without auto-merging","Pushes local commits","Initializes Git","Edits commit messages","git pull fetches and merges commits from the tracked remote branch."],
+["What does git push [alias] [branch] do?","Sends local commits to the remote branch","Unstages a file","Shows a SHA commit","Lists local files","It uploads your branch history to the remote."],
+["In team scenario A, what challenge does VCS help solve?","Identifying which changes broke integration when combining edits","Eliminating the need for code","Replacing compilers","Disabling backups","VCS tracks diffs and history across contributors."],
+["What is the default remote repository alias created when using git clone?","origin","master","upstream","remote","Git automatically configures the remote alias as 'origin'."],
+["Which Git command is used to download commits from a remote repository without automatically merging them?","git fetch","git pull","git push","git clone","Fetch downloads data but leaves your working directory untouched."],
+["What is the purpose of a 'Pull Request' in GitHub?","To propose changes and request their integration into another branch","To download a repository to your local machine","To delete a branch permanently","To initialize a new repository","Pull requests facilitate code review and collaboration."],
+["In the basic Git workflow, what action moves changes from the Working Directory to the Staging Area?","git add","git commit","git push","git init","Git add stages the changes for the next commit."],
+["What action moves changes from the Staging Area to the Repository permanently?","git commit","git add","git push","git merge","Git commit saves the staged snapshot to the history."],
+["Which command shows the commit history of the current branch?","git log","git status","git diff","git show","Git log displays the chronological commit history."],
+["What does the * symbol indicate when you run git branch?","It marks the currently active branch","It indicates a deleted branch","It shows a remote branch","It marks a merged branch","The asterisk highlights the branch you are currently on."],
+["Which command is used to create a new branch at the current commit?","git branch [branch-name]","git checkout [branch-name]","git merge [branch-name]","git commit [branch-name]","Git branch creates the new branch pointer."],
+["What is the primary purpose of GitHub compared to Git?","GitHub is an online platform for hosting repositories and collaboration, while Git is the local version control system","GitHub is a programming language, Git is a compiler","GitHub is an operating system, Git is an application","They are exactly the same thing","Git manages history locally; GitHub facilitates remote sharing."],
+["Which command integrates changes from a specified branch into your current active branch?","git merge","git fetch","git reset","git clone","Git merge combines the histories of two branches."],
+["If you want to see changes that are staged but not yet committed, which command do you use?","git diff --staged","git diff","git log","git status","Git diff --staged shows exactly what will be committed."],
+["What does git pull essentially do?","It fetches and merges commits from the tracked remote branch","It only downloads data without merging","It uploads local commits to the server","It deletes the remote branch","Pull is a combination of fetch and merge."],
+["Which command would you use to copy an entire repository from a hosted location to your local machine?","git clone","git init","git remote add","git fetch","Git clone creates a local copy of a remote repository."],
+["In a team scenario, what challenge does Version Control help solve when two people edit the same file?","Identifying and merging overlapping changes while tracking who made what modification","Preventing anyone from editing the file","Automatically rewriting bad code","Deleting the older version permanently","VCS tracks diffs and history to manage collaborative overlaps."]
+],
+7:[
+["What is Artificial Intelligence (AI)?","Computer systems designed to perform tasks normally requiring human intelligence","A hardware cooling fan","A file compression format","A network cable standard","Modern AI relies heavily on Machine Learning and Deep Learning."],
+["Which is an example of an AI application mentioned in the course?","Translating between languages","Formatting HDD sectors","Routing MAC frames","Assigning IP leases","Examples include text generation, image/speech recognition, and Q&A."],
+["What are weights in an AI model?","Numerical parameters learned from data during training","Physical server cables","User login tokens","Operating system kernels","Trained weights store the learned patterns."],
+["What are open-weight AI models?","Models whose trained weights are available to download and run subject to licenses","Models that only run on proprietary clouds","Uncompiled C source files","Hardware firewalls","Examples in the slides include Ollama, Qwen, DeepSeek, and Gemma."],
+["What is an advantage of running Local AI?","Greater control over data and privacy","Guaranteed faster output than every cloud model","Zero RAM or GPU requirements","Automatic copyright waiver","Local AI can also work without a continuous internet connection."],
+["What is a limitation of Local AI?","Requires sufficient hardware resources and may be less capable than larger cloud models","Cannot run on Linux","Requires paid vendor lock-in","No license checks exist","Performance depends on local hardware capabilities."],
+["What is Ollama?","A free and open-source tool that simplifies downloading and running local AI models","A proprietary cloud billing portal","A relational database engine","A hardware BIOS chip","Ollama supports terminal interaction and a local API."],
+["What does ollama pull model do?","Downloads a model","Stops a running model","Lists downloaded models","Shows active processes","ollama pull fetches model weights."],
+["What does ollama run model do?","Runs and interacts with a model","Deletes all models","Configures Git remotes","Updates APT lists","It starts/runs the requested model."],
+["What does ollama list do?","Lists downloaded models","Shows currently running models","Stops a running model","Downloads a GGUF file","ollama ps shows currently running models."],
+["What does ollama ps do?","Shows currently running models","Lists downloaded models","Pulls a new model","Exports a PDF","It inspects active model processes."],
+["What does ollama stop model do?","Stops a running model","Installs Ollama","Clones a repository","Checks disk SMART","It halts a running model instance."],
+["What is noted about Hugging Face and Ollama in the course?","Not every Hugging Face model runs directly with Ollama; GGUF models are commonly supported","All Hugging Face models are GPL licensed","Ollama cannot download models","Hugging Face only hosts images","Model format and configuration matter for compatibility."],
+["Which safety practice is recommended before downloading AI models?","Check the publisher's reputation, documentation, and license from trusted sources","Disable all checks and run unknown repos","Ignore licensing terms","Upload secrets to public weights","Avoid unknown or suspicious model repositories."],
+["What do AI models learn from data during training?","Numerical parameters called weights","Hardware configurations","Network passwords","User interface designs","Trained weights store the learned patterns from data."],
+["Which of the following is an example of an open-weight AI model mentioned in the course?","Llama, Qwen, DeepSeek, or Gemma","ChatGPT","Microsoft Word","Linux Kernel","These are explicitly listed as open-weight model examples."],
+["What is a primary advantage of Local AI over cloud-based AI services?","Greater control over data and privacy, and ability to work without continuous internet","It is always faster than cloud models","It requires no hardware resources","It automatically updates itself","Local AI keeps data on your machine and works offline."],
+["What is a notable limitation of running Local AI?","It requires sufficient hardware resources and may be less capable than massive cloud models","It requires a mandatory monthly subscription","It cannot run on any computer","It is illegal in most countries","Performance depends heavily on the local computer's capabilities."],
+["What is Ollama?","A free and open-source tool that simplifies downloading and running AI models locally","A proprietary cloud billing portal","A relational database engine","A hardware BIOS chip","Ollama supports terminal interaction and a local API for AI."],
+["Which command is used to download an AI model using Ollama?","ollama pull [model]","ollama run [model]","ollama list","ollama stop [model]","The pull command fetches the model weights."],
+["How do you interact with a downloaded model in Ollama?","ollama run [model]","ollama pull [model]","ollama ps","ollama fetch","The run command starts an interactive session with the model."],
+["What does the ollama list command do?","Lists all downloaded models on your system","Shows currently running models","Downloads a new model","Stops a running model","It provides an inventory of locally available models."],
+["What does the ollama ps command display?","Currently running AI models","All downloaded models","Available models in the library","System hardware specs","Ps shows the active model processes."],
+["What file format is commonly supported for running models directly with Ollama from Hugging Face?","GGUF","PDF","EXE","ZIP","GGUF is the standard format for local LLM execution with Ollama."],
+["Why is it important to check the model publisher and reputation before downloading?","To avoid unknown or suspicious model repositories and ensure safety","To get a discount on the model","Because all models are identical","To increase download speed","Safety recommendations emphasize verifying the source."],
+["Can all models on Hugging Face be run directly with Ollama?","No, not every model is compatible; GGUF models are commonly supported","Yes, every single model works perfectly","Only models created by Meta work","Only text-to-image models work","Model format and configuration dictate Ollama compatibility."],
+["What does AI stand for?","Artificial Intelligence","Automated Interface","Advanced Integration","Algorithmic Input","AI refers to systems performing tasks requiring human intelligence."],
+["What do cloud-based AI services like ChatGPT or Gemini typically require?","An internet connection, access to provider's servers, and compliance with usage policies","A local GPU with 24GB VRAM","A proprietary operating system","No internet connection","Cloud services depend on remote infrastructure and policies."],
+["What does the ollama stop [model] command do?","Stops a currently running AI model","Deletes the model from disk","Pauses the download","Lists active processes","It halts the execution of the specified model."],
+["What are 'weights' in the context of machine learning models?","The numerical parameters that store learned patterns from training data","The physical weight of the server hardware","The importance of the user's prompt","The file size of the software","Weights are the core learned data of an AI model."],
+["Which platform hosts thousands of AI models and datasets, though not all are Ollama-compatible?","Hugging Face","GitHub","Docker Hub","Wikipedia","Hugging Face is a major hub for AI models and datasets."],
+["What is a key safety recommendation when downloading AI models?","Read the model documentation and license, and download only from trusted sources","Download from any anonymous forum","Ignore the license terms","Disable your antivirus","Trusted sources and license checks prevent security risks."],
+["How does Local AI reduce dependence?","By allowing users to run models on their own computers instead of relying on remote servers","By forcing users to buy cloud subscriptions","By eliminating the need for computers","By centralizing all data in one corporation","Local execution fosters technological independence."],
+["What is an example of a task AI can perform, as listed in the course?","Recognizing images and speech","Cooling the CPU","Routing network packets","Compiling C code","AI applications include text generation, image/speech recognition, and translation."],
+["What does the term 'Open-Weight' specifically refer to in AI models?","Models whose trained weights are made available for download and use","Models that are completely free of any license","Models that run only on specific hardware","Models that weigh less than 1GB","Open-weight means the numerical parameters are accessible."],
+["Why might local AI models be less capable than cloud-based ones?","Because they are constrained by the local computer's hardware capabilities compared to massive server clusters","Because local models are intentionally crippled","Because local models cannot process text","Because local models are always outdated","Hardware limitations restrict the size and performance of local models."],
+["Which of the following is an advantage of Local AI mentioned in the course?","Freedom to experiment with different models","Guaranteed 100% accuracy","Zero electricity consumption","Automatic hardware upgrades","Local AI gives users the freedom to test various models independently."],
+["What is a key requirement for running AI models locally?","Sufficient hardware resources","A mandatory cloud subscription","A specific brand of monitor","An HDMI cable","Local AI performance depends directly on the computer's hardware capabilities."]
+],
+8:[
+["What is digital sovereignty?","The ability of a state, organization, or individual to control data, infrastructure, and decisions","A proprietary cloud subscription","A single Linux command","A hardware RAID level","It centers on autonomy over digital systems and data."],
+["What is technological independence?","Reducing reliance on a single foreign vendor or proprietary platform for critical tech","Banning all open-source tools","Using only one closed API","Disconnecting from networks","It mitigates concentration risks in cloud and AI."],
+["Why does digital sovereignty matter now according to the course?","Cloud/AI concentration, differing legal jurisdictions, and abrupt service restrictions","Lack of monitors","Inability to write code","Absence of email protocols","Essential services can be repriced, restricted, or withdrawn."],
+["What is vendor lock-in?","A risk where migrating away from a provider is costly or technically difficult","A type of CPU cache","A Git merge strategy","A free software license","Lock-in reduces bargaining power and portability."],
+["What privacy risk is linked to dependence?","Sensitive data can leave local control and jurisdiction","Automatic local encryption","Zero telemetry","Offline-only storage","External hosting raises legal and privacy concerns."],
+["Why can closed proprietary systems hurt security transparency?","They cannot be fully audited for security flaws or backdoors","They compile faster than C","They never suffer outages","They lack user interfaces","Auditability requires access to inspect the system."],
+["How does the freedom to study code support sovereignty?","It enables transparency and auditability","It removes all documentation","It forces cloud hosting","It prevents sharing","Inspecting source code helps verify trust."],
+["How does modifying free software address dependence?","Teams do not have to wait on external vendors for patches or features","It disables version control","It requires buying hardware","It deletes backups","Local control allows timely fixes and adaptation."],
+["How does sharing free software reduce lock-in?","Local communities can maintain and sustain it","It bans commercial use","It restricts redistribution","It hides source code","Shared ecosystems lower single-vendor dependency."],
+["Which path toward independence is listed in the course?","Adopt open standards, ensure data portability/backups, self-host, and invest in local skills","Rely on one foreign vendor","Delete all backups","Avoid collaborative communities","Combining technical, legal, and community measures builds resilience."],
+["What is the definition of Digital Sovereignty?","The ability of a state, organization, or individual to control its own data, infrastructure, and digital decisions","The right to own a computer","The ability to write code in any language","A type of network firewall","Digital sovereignty centers on autonomy over digital systems and data."],
+["What does Technological Independence aim to reduce?","Reliance on a single foreign vendor or proprietary platform for critical technology","The use of open-source software","The number of computers in an organization","Internet connectivity","It mitigates concentration risks in cloud and AI."],
+["Why is digital sovereignty particularly important now?","Because cloud and AI services are heavily concentrated in a few major corporations","Because computers are becoming slower","Because software is no longer needed","Because the internet is shutting down","Essential services can be repriced, restricted, or withdrawn abruptly."],
+["What is 'Vendor lock-in'?","A risk where migrating away from a provider is costly or technically difficult","A type of CPU cache","A Git merge strategy","A free software license","Lock-in reduces bargaining power and portability."],
+["How does dependence on external providers create privacy concerns?","Sensitive data can leave local control and jurisdiction","It guarantees automatic local encryption","It ensures zero telemetry","It forces offline-only storage","External hosting raises legal and privacy jurisdiction concerns."],
+["What is an availability risk associated with proprietary cloud services?","Outages, geopolitical sanctions, or policy shifts can cut off access","The software will run too fast","The hardware will overheat","The code will become open source","Dependence risks sudden loss of access to essential services."],
+["Why do closed, proprietary systems pose a security transparency risk?","They cannot be fully audited for security flaws or backdoors","They compile faster than C","They never suffer outages","They lack user interfaces","Auditability requires access to inspect the system's code."],
+["How does the 'Freedom to study' code support digital sovereignty?","It enables transparency and auditability","It removes all documentation","It forces cloud hosting","It prevents sharing","Inspecting source code helps verify trust and security."],
+["How does the 'Freedom to modify' code address dependence?","Teams do not have to wait on external vendors for patches or features","It disables version control","It requires buying new hardware","It deletes backups","Local control allows timely fixes and adaptation."],
+["How does the 'Freedom to share' code reduce lock-in?","Local communities can maintain and sustain it independently","It bans commercial use","It restricts redistribution","It hides source code","Shared ecosystems lower single-vendor dependency."],
+["What is a recommended path toward technological independence?","Adopting open standards, ensuring data portability/backups, self-hosting, and investing in local skills","Relying on a single foreign vendor","Deleting all backups","Avoiding collaborative communities","Combining technical, legal, and community measures builds resilience."],
+["Why is data portability important for digital sovereignty?","It ensures you can move your data and maintain backups under your own direct control","It makes the data public","It deletes the data permanently","It encrypts the data with a lost key","Portability prevents vendor lock-in."],
+["What role does self-hosting play in technological independence?","It allows organizations to rely on local, trusted infrastructure rather than external providers","It forces the use of proprietary software","It eliminates the need for IT staff","It guarantees 100% uptime","Self-hosting keeps critical services under direct organizational control."],
+["How does investing in local skills support digital sovereignty?","It builds collaborative communities and open research, reducing reliance on foreign expertise","It increases software costs","It prevents the use of Linux","It mandates proprietary licenses","Local expertise fosters true technological independence."],
+["What economic impact can dependence on a single vendor have?","Pricing, licensing terms, and access are entirely set by the provider","It guarantees the lowest possible prices forever","It eliminates all economic risks","It increases open-source contributions","Vendor dependence leads to unpredictable economic impacts."],
+["Which of the Four Freedoms directly addresses the risk of lacking transparency?","Freedom 1: Study how the program works","Freedom 0: Run the program","Freedom 2: Redistribute copies","Freedom 3: Distribute modified versions","Studying the code is the foundation of transparency."],
+["What is a key characteristic of Free Software that makes it the foundation of sovereignty?","It grants the four freedoms: use, study, modify, and share","It is always free of monetary cost","It is owned by the government","It cannot be modified","The Four Freedoms directly counter the risks of dependence."],
+["How do differing data protection laws across countries affect digital sovereignty?","They create legal jurisdiction risks when data is stored on foreign servers","They make the internet faster","They eliminate the need for passwords","They standardize all software globally","Cross-border data flows complicate legal compliance and privacy."],
+["What is an example of an essential service risk mentioned in the course?","Services can be priced out, restricted, or withdrawn abruptly","Services will always improve in quality","Services will become free","Services will run locally by default","Dependence risks sudden disruption of essential services."],
+["What does 'technological independence' mean for an organization?","Reducing reliance on a single foreign vendor or proprietary platform","Building all hardware from scratch","Disconnecting from the internet entirely","Using only one specific programming language","It is about strategic autonomy in technology choices."],
+["Why is maintaining backups under your own control a path toward independence?","It prevents data loss and vendor lock-in if a service is discontinued","It slows down the network","It violates copyright law","It requires proprietary software","Direct control over backups ensures data resilience."],
+["How does open research contribute to technological independence?","It fosters local innovation and reduces dependence on proprietary, closed research","It increases the cost of education","It restricts access to knowledge","It mandates the use of specific hardware","Open research builds a sustainable, independent knowledge base."],
+["What is the relationship between Free Software and Digital Sovereignty?","Free Software provides the necessary freedoms to control, audit, and modify digital infrastructure","They are completely unrelated concepts","Free Software harms digital sovereignty","Digital sovereignty bans Free Software","Free Software is the foundational tool for achieving digital sovereignty."],
+["Which of the following is a risk of dependence listed in the course?","Lack of transparency","Increased auditability","Guaranteed data privacy","Lower costs","Closed systems lack transparency, creating security risks."]
+]};
+const KEY="fossQuiz";
+let saved={},cur=1,armed=false;
+try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
+const hash=s=>[...s].reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))>>>0,7);
+const id=(c,q)=>c+"|"+q[0];
+
+function stats(c){
+  let done=0,right=0;
+  quizData[c].forEach(q=>{const a=saved[id(c,q)];if(a!==undefined){done++;if(a===q[1])right++}});
+  return{done,right,total:quizData[c].length};
+}
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+
+function update(){
+  let D=0,R=0,T=0;
+  for(const c in quizData){const s=stats(c);D+=s.done;R+=s.right;T+=s.total}
+  $("global").textContent=`Correct: ${R} · Answered: ${D} / ${T} · Accuracy: ${pct(R,D)}% · Total score: ${pct(R,T)}%`;
+  $("gbar").value=pct(D,T);
+  const s=stats(cur);
+  $("score").textContent=`Score: ${s.right} / ${s.total} (${pct(s.right,s.total)}%), answered ${s.done}`;
+  $("cbar").value=pct(s.done,s.total);
+}
+
+function render(){
+  $("tabs").replaceChildren(...titles.map((t,i)=>{
+    const b=el("button",`Ch. ${i+1}: ${t}`);
+    b.role="tab";b.setAttribute("aria-selected",cur===i+1);
+    b.onclick=()=>{cur=i+1;render();scrollTo(0,0)};
+    return b;
+  }));
+  $("title").textContent=`Chapter 0${cur}: ${titles[cur-1]}`;
+  const list=$("list");list.replaceChildren();
+  if(!quizData[cur].length)list.append(el("p","Questions for this chapter have not been added yet."));
+  quizData[cur].forEach((q,i)=>{
+    const card=el("section","","q");
+    card.append(el("p",`${i+1}. ${q[0]}`));
+    const opts=q.slice(1,5).sort((a,b)=>hash(q[0]+a)-hash(q[0]+b));
+    const pick=saved[id(cur,q)];
+    opts.forEach((o,j)=>{
+      const b=el("button",`${"ABCD"[j]}. ${o}`);
+      if(pick!==undefined){
+        b.disabled=true;
+        if(o===q[1]){b.className="ok";b.textContent+=" ✓"}
+        else if(o===pick){b.className="no";b.textContent+=" ✗"}
+      }
+      b.onclick=()=>{saved[id(cur,q)]=o;save();const y=scrollY;render();scrollTo(0,y)};
+      card.append(b);
+    });
+    if(pick!==undefined)card.append(el("p",`Explanation (Chapter ${cur}): ${q[5]}`,"ex"));
+    list.append(card);
+  });
+  update();
+}
+
+$("resetCh").onclick=()=>{quizData[cur].forEach(q=>delete saved[id(cur,q)]);save();render()};
+// Two-click confirmation
+$("resetAll").onclick=e=>{
+  const b=e.target;
+  if(!armed){armed=true;b.textContent="Click again to erase everything";setTimeout(()=>{armed=false;b.textContent="Reset All Progress"},4000);return}
+  armed=false;b.textContent="Reset All Progress";saved={};
+  try{localStorage.removeItem(KEY)}catch(e){}
+  render();scrollTo(0,0);
+};
+render();
+</script>
+</body>
+</html>
